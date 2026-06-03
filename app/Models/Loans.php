@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Loans extends Model
+{
+    protected $table = 'loans';
+ 
+    protected $fillable = [
+        'user_npm',
+        'loan_at',
+        'return_at',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(Userss::class, 'user_npm', 'npm');
+    }
+ 
+    public function loanDetails()
+    {
+        return $this->hasMany(LoanDetail::class, 'loan_id');
+    }
+}
